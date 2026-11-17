@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 5
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+lint.select = ["E", "F", "W", "I", "B"]
+# AI solutions are checked by ruff separately in analysis/build_results.py
+extend-exclude = ["solutions"]

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.DS_Store
+
+# raw JUnit XML from docker runs
+reports/
