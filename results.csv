@@ -1,0 +1,16 @@
+model,problem,status,tests_total,passed,failed,pass_rate,runtime_s,bandit_issues,ruff_issues
+model_a,p01,ok,7,7,0,1.0,0.006,0,1
+model_a,p02,ok,7,7,0,1.0,0.006,0,1
+model_a,p03,ok,8,8,0,1.0,0.001,0,2
+model_a,p04,ok,7,7,0,1.0,0.029,0,1
+model_a,p05,ok,6,6,0,1.0,0.008,0,1
+model_b,p01,ok,7,7,0,1.0,0.004,0,1
+model_b,p02,ok,7,7,0,1.0,0.005,0,1
+model_b,p03,ok,8,8,0,1.0,0.001,0,2
+model_b,p04,ok,7,7,0,1.0,0.026,0,1
+model_b,p05,ok,6,6,0,1.0,0.01,0,1
+model_c,p01,ok,7,7,0,1.0,0.004,0,1
+model_c,p02,ok,7,7,0,1.0,0.006,0,0
+model_c,p03,ok,8,8,0,1.0,0.002,0,0
+model_c,p04,ok,7,7,0,1.0,0.027,0,1
+model_c,p05,ok,6,6,0,1.0,0.01,0,0

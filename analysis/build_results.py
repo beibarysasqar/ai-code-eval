@@ -101,7 +101,10 @@ def main():
     table = table[columns].sort_values(["model", "problem"])
     table.to_csv(ROOT / "results.csv", index=False)
     print(f"wrote results.csv ({len(table)} rows)\n")
+    print_summary(table, tests)
 
+
+def print_summary(table, tests):
     # sum over tests, not mean of per-problem rates: problems have different test counts
     by_model = table.groupby("model")[["passed", "tests_total"]].sum()
     by_model["pass_rate"] = (by_model["passed"] / by_model["tests_total"]).round(3)

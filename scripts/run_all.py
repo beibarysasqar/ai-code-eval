@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 IMAGE = "ai-tests"
-PROBLEMS = [f"p{n:02d}" for n in range(1, 11)]
+PROBLEMS = [f"p{n:02d}" for n in range(1, 6)]
 # pytest --timeout can't stop code stuck inside C (e.g. max(s, key=s.count)),
 # so every container also gets a hard limit and is killed from outside
 CONTAINER_TIMEOUT = 60

@@ -3,30 +3,27 @@ from conftest import load
 
 
 def test_example():
-    assert load("p05").chunk([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]
+    assert load("p05").first_most_common("abca b") == "a"
 
 
 @pytest.mark.parametrize(
-    "items, size, expected",
+    "s, expected",
     [
-        ([], 3, []),
-        ([1, 2, 3, 4], 2, [[1, 2], [3, 4]]),
-        ([1, 2], 5, [[1, 2]]),
+        ("", None),
+        ("  \t\n", None),
+        ("xyyx", "x"),
+        ("aAA", "A"),
     ],
-    ids=["empty", "exact_multiple", "size_bigger_than_list"],
+    ids=["empty", "only_whitespace", "tie_earliest_wins", "case_sensitive"],
 )
-def test_edges(items, size, expected):
-    assert load("p05").chunk(items, size) == expected
-
-
-@pytest.mark.parametrize("size", [0, -1], ids=["zero", "negative"])
-def test_bad_size(size):
-    with pytest.raises(ValueError):
-        load("p05").chunk([1, 2, 3], size)
+def test_edges(s, expected):
+    assert load("p05").first_most_common(s) == expected
 
 
 def test_large():
-    result = load("p05").chunk(list(range(10**5)), 3)
-    assert len(result) == 33334
-    assert result[0] == [0, 1, 2]
-    assert result[-1] == [99999]
+    # 20000 different CJK characters, 5 times each, plus one extra copy of one of them.
+    # Not bigger on purpose: max(s, key=s.count) runs fully in C, and the signal-based
+    # timeout can't interrupt it, so a 10^6 input just hangs instead of failing.
+    chars = "".join(chr(0x4E00 + i) for i in range(20_000))
+    winner = chr(0x4E00 + 12_345)
+    assert load("p05").first_most_common(chars * 5 + winner) == winner

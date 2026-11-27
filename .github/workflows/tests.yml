@@ -15,7 +15,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - run: pip install -r requirements.txt
-      - run: ruff check reference tests
+      - run: ruff check reference tests scripts analysis
       # SOLUTION_DIR is not set, so this runs against reference/ only.
       # AI solutions are untrusted and only run in Docker (scripts/run_all.py)
       - run: pytest

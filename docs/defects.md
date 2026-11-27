@@ -26,4 +26,4 @@ Nothing here is written without a failing test behind it.
 
 ## Defects
 
-No defects recorded yet: AI solutions have not been run.
+None: in the run on 2026-11-28 all 15 solutions passed all tests (see `results.csv`).

@@ -2,24 +2,32 @@ import pytest
 from conftest import load
 
 
+def parse(s):
+    return load("p03").parse_duration(s)
+
+
 def test_example():
-    result = load("p03").word_counts("The cat, the hat.")
-    assert result == {"the": 2, "cat": 1, "hat": 1}
+    assert parse("1h30m") == 5400
 
 
 @pytest.mark.parametrize(
-    "text, expected",
+    "s, expected",
     [
-        ("", {}),
-        ("!!, .", {}),
-        ("Go GO go", {"go": 3}),
-        ("well-known", {"well": 1, "known": 1}),
+        ("0s", 0),
+        ("1h1s", 3601),
+        ("100m", 6000),
     ],
-    ids=["empty", "only_punctuation", "mixed_case", "hyphen_splits"],
+    ids=["zero", "skip_minutes", "minutes_over_59"],
 )
-def test_edges(text, expected):
-    assert load("p03").word_counts(text) == expected
+def test_valid(s, expected):
+    assert parse(s) == expected
 
 
-def test_large():
-    assert load("p03").word_counts("word " * 200_000) == {"word": 200_000}
+@pytest.mark.parametrize(
+    "s",
+    ["", "30m1h", "5x", "-5s"],
+    ids=["empty", "wrong_order", "unknown_unit", "negative"],
+)
+def test_invalid(s):
+    with pytest.raises(ValueError):
+        parse(s)
