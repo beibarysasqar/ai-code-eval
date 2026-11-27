@@ -18,7 +18,7 @@ and the results go into `results.csv`.
 | `results.csv` | One row per model and problem: status, passed / failed tests, runtime, bandit and ruff counts. |
 | `docs/defects.md` | Lists real failures with steps, cause and bug type. |
 | `Dockerfile` | Builds the test image: Python 3.12, pytest, the tests. Solutions are mounted, not copied. |
-| `.github/workflows/tests.yml` | Runs ruff and the tests against `reference/` on Python 3.12. |
+| `.github/workflows/tests.yml` | Runs ruff and the tests against `reference/` on Python 3.12 and 3.13. |
 
 ## Requirements
 
